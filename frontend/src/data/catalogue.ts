@@ -1,5 +1,5 @@
 import type { FoodItem, Restaurant } from '../types'
-import { IMAGE_RULES, FALLBACK_POOL } from './images'
+import { imageFor } from './images'
 
 // ALL restaurants, prices and ratings below are SAMPLE / DEMO data. No real partnerships.
 export const restaurants: Restaurant[] = [
@@ -32,12 +32,6 @@ const BLURB: Record<string, string> = {
   'North Indian': 'Rich, hearty and full of flavour.',
 }
 const hash = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7)
-const pickImage = (name: string) => {
-  const rule = IMAGE_RULES.find(r => r.match.test(name))
-  const pool = rule ? rule.urls : FALLBACK_POOL
-  return pool[hash(name) % pool.length]
-}
-
 export const catalogue: FoodItem[] = []
 const seen = new Set<string>()
 Object.entries(RAW).forEach(([category, line]) => {
@@ -50,7 +44,7 @@ Object.entries(RAW).forEach(([category, line]) => {
     catalogue.push({
       id: 'f' + (catalogue.length + 1), name, category, price: Number(price), diet: d === 'v' ? 'veg' : 'nonveg',
       description: `${name}. ${BLURB[category]}`, restaurantId: r.id, restaurant: r.name,
-      rating: +(3.9 + (hash(name) % 10) / 11).toFixed(1), popularity: 50 + (hash(name + 'p') % 50), image: pickImage(name),
+      rating: +(3.9 + (hash(name) % 10) / 11).toFixed(1), popularity: 50 + (hash(name + 'p') % 50), image: imageFor(name),
     })
   })
 })
