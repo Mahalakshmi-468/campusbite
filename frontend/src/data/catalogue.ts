@@ -1,5 +1,5 @@
 import type { FoodItem, Restaurant } from '../types'
-import { imageFor } from './images'
+import { slug, wikiTitleFor } from './images'
 
 // ALL restaurants, prices and ratings below are SAMPLE / DEMO data. No real partnerships.
 export const restaurants: Restaurant[] = [
@@ -44,7 +44,7 @@ Object.entries(RAW).forEach(([category, line]) => {
     catalogue.push({
       id: 'f' + (catalogue.length + 1), name, category, price: Number(price), diet: d === 'v' ? 'veg' : 'nonveg',
       description: `${name}. ${BLURB[category]}`, restaurantId: r.id, restaurant: r.name,
-      rating: +(3.9 + (hash(name) % 10) / 11).toFixed(1), popularity: 50 + (hash(name + 'p') % 50), image: imageFor(name),
+      rating: +(3.9 + (hash(name) % 10) / 11).toFixed(1), popularity: 50 + (hash(name + 'p') % 50), image: `/images/${slug(name)}.jpg`, wiki: wikiTitleFor(name),
     })
   })
 })
