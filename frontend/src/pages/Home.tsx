@@ -29,7 +29,7 @@ export default function Home() {
               <button className="btn-primary absolute right-1.5 top-1.5">Search</button></form>
             <div className="mt-5 flex flex-wrap gap-3"><Link to="/group/create" className="btn-primary">Start a group order</Link><Link to="/group/join" className="btn-ghost">I have a code</Link></div>
           </motion.div>
-          <FoodImage local={hero.image} wiki={hero.wiki} category={hero.category} alt={hero.name} className="h-72 w-full rounded-3xl shadow-card md:h-96" />
+          <FoodImage wiki={hero.wiki} category={hero.category} alt={hero.name} className="h-72 w-full rounded-3xl shadow-card md:h-96" />
         </div>
       </section>
       <section className="mx-auto grid max-w-6xl gap-4 px-4 py-10 md:grid-cols-3">

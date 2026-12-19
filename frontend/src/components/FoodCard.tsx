@@ -14,7 +14,7 @@ export default function FoodCard({ item }: { item: FoodItem }) {
   const q = qty(item.id)
   return (
     <article className="card flex flex-col overflow-hidden transition hover:-translate-y-0.5">
-      <FoodImage local={item.image} wiki={item.wiki} category={item.category} alt={item.name} className="h-40 w-full" />
+      <FoodImage wiki={item.wiki} category={item.category} alt={item.name} className="h-40 w-full" />
       <div className="flex flex-1 flex-col gap-1.5 p-4">
         <div className="flex items-start justify-between gap-2">
           <h3 className="font-semibold leading-snug"><span className="mr-1.5 align-middle"><DietMark diet={item.diet} /></span>{item.name}</h3>
